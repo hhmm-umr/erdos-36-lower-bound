@@ -274,5 +274,5 @@ EOF
 5. J. K. Haugland, *Advances in the minimum overlap problem*, J. Number Theory **58** (1996), 71–78.
 6. J. K. Haugland, *The minimum overlap problem*, 2022 (`https://www.neutreeko.net/mop/index.htm`).
 7. E. P. White, *Erdős' minimum overlap problem*, arXiv:2201.05704 (2022).
-8. Kim and Pilanci (2026), convex duality lower bound $`0.37912`$ for Erdős's minimum overlap problem.
-9. L. Price (2026), duality certificate lower bound $`0.38055470`$ for Erdős's minimum overlap problem.
+8. S. Kim and M. Pilanci (2026), convex duality lower bound $`0.37912`$ for Erdős's minimum overlap problem (`arXiv:2606.31182`).
+9. L. Price (2026), duality certificate lower bound $`0.38055470`$ for Erdős's minimum overlap problem (`https://github.com/Leeham06972452/erdos-36-lower-bound`).
