@@ -1,6 +1,7 @@
 # A Certified Lower Bound of 0.380580 for Erdős's Minimum Overlap Problem (Erdős Problem #36)
 
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--05--000043-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000043&version=1)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 ## Abstract & Main Result
@@ -130,7 +131,7 @@ w(t) := \sum_{d=0}^K a_d\, T_{2d}(t/2).
 > $`\int_{-1}^1 p h_e^2 \ge z_e^\top (B_{e,1:,:} + B_{e,1:,:}^\top - B_e^\top G_e B_e) z_e`$ and $`\int_{-1}^1 p h_o^2 \ge z_o^\top (B_o + B_o^\top - B_o^\top G_o B_o) z_o`$.
 
 > **Lemma 4 (Strictly Diagonally Dominant Cholesky Criterion — Zero Eigenvalues).**
-> Define $`M_e := B_{e,1:,:} + B_{e,1:,:}^\top - B_e^\top G_e B_e - \frac{1}{4} D_{e,1:,1:}`$ and $`M_o := B_o + B_o^\top - B_o^\top G_o B_o - \frac{1}{4} D_o + \gamma e_0 e_0^\top`$ with $`\gamma = 83877 / 500000 = 0.167754`$. Given explicit dyadic Cholesky factors $`R_e, R_o \in 2^{-42}\mathbb{Z}^{40 \times 40}`$, both remainders $`E_e = M_e - R_e^\top R_e`$ and $`E_o = M_o - R_o^\top R_o`$ are verified strictly diagonally dominant at 121-bit integer fixed-point scale (absorbing all 52-bit dyadic rounding errors of $`G_e, G_o, D_e, D_o`$ via explicit Frobenius-norm margins). Every symmetric diagonally dominant matrix is positive semidefinite by pure sum-of-squares completion, giving
+> Define $`M_e := B_{e,1:,:} + B_{e,1:,:}^\top - B_e^\top G_e B_e - \frac{1}{4} D_{e,1:,1:}`$ and $`M_o := B_o + B_o^\top - B_o^\top G_o B_o - \frac{1}{4} D_o + \gamma e_0 e_0^\top`$ with $`\gamma = 83877 / 500000 = 0.167754`$. Given explicit dyadic Cholesky factors $`R_e, R_o \in 2^{-42}\mathbb{Z}^{40 \times 40}`$, both fixed-point remainders $`\tilde{E}_e = \tilde{M}_e - R_e^\top R_e`$ and $`\tilde{E}_o = \tilde{M}_o - R_o^\top R_o`$ are verified at 121-bit integer scale to satisfy the signed diagonal-dominance inequality $`\tilde{E}_{ii} \ge \sum_{j \ne i} \lvert \tilde{E}_{ij} \rvert + \eta`$ with an explicit rounding margin $`\eta > 0`$ absorbing the Frobenius-norm error from the 52-bit dyadic approximations of $`G_e, G_o, D_e, D_o`$. Every symmetric matrix satisfying $`E_{ii} \ge \sum_{j \ne i} \lvert E_{ij} \rvert`$ (with nonnegative diagonal) is positive semidefinite by pure sum-of-squares completion, giving
 
 ```math
 \frac{\mathrm{MaxOverlap}(A, B)}{N} \ge \frac{I_w - \int_{-1}^1 p(x)\,dx - 4\gamma \mu_1^2}{Z_w} > \frac{38058}{100000} \qquad \left(\mu_1 = \frac{81}{25000}\right).
@@ -164,7 +165,7 @@ In [`Erdos36LowerBound/TrigBounds.lean`](Erdos36LowerBound/TrigBounds.lean), we 
 
 ### 4. Regime III ($`11 / 50 \le \mu_f`$): Moser's Variance Bound
 
-In [`Erdos36LowerBound/Regime3.lean`](Erdos36LowerBound/Regime3.lean), for $`M := \mathrm{MaxOverlap}(A, B) / N > 0`$ and $`L := 1 / (2M)`$, integrating the pointwise inequality $`((t - 2\mu_f)^2 - L^2)(\Lambda(t) - M \cdot \mathbf{1}_{[2\mu_f - L, 2\mu_f + L]}(t)) \ge 0`$ over $`[-2, 2]`$ yields Moser's variance inequality
+In [`Erdos36LowerBound/Regime3.lean`](Erdos36LowerBound/Regime3.lean), for $`M := \mathrm{MaxOverlap}(A, B) / N > 0`$ and $`L := 1 / (2M)`$, integrating the pointwise inequality $`((t - 2\mu_f)^2 - L^2)(\Lambda(t) - M \cdot \mathbf{1}_{[2\mu_f - L, 2\mu_f + L]}(t)) \ge 0`$ over a wider interval $`[-K, K]`$ containing both $`[-2, 2]`$ and $`[2\mu_f - L, 2\mu_f + L]`$ — where the tent integral reduces to $`[-2, 2]`$ by compact support and the indicator integral evaluates in full over $`[2\mu_f - L, 2\mu_f + L]`$ — yields Moser's variance inequality
 
 ```math
 1 \le M^2\,(8 - 24\mu_f^2).
