@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Certified Lower Bound of 0.380580 for Erdős's Minimum Overlap Problem (Erdős Problem #36)"
+  description: >-
+    A complete, self-contained proof and Lean 4 formalization establishing the record lower
+    bound M(N)/N >= 38058/100000 = 0.380580 for every positive integer N >= 1 in Erdős's
+    Minimum Overlap Problem (Erdős Problem #36), and consequently
+    liminf_{N -> infty} M(N)/N >= 0.380580. This strictly improves upon White (2022, 0.379005),
+    Kim and Pilanci (2026, 0.37912), and Price (2026, 0.38055470), and resolves the upstream
+    lower-bound target Erdos36.erdos_36.variants.lower from
+    FormalConjectures/ErdosProblems/36.lean. Using an exact finite-N discrete-to-continuous
+    tent cross-correlation embedding and reflection symmetry to reduce to nonnegative first
+    moment mu_f >= 0, the proof partitions mu_f into three contiguous rational regimes:
+    Regime I (0 <= mu_f <= 81/25000) via a pure-rational zero-tail rank-40 Chebyshev operator
+    certificate (Fejér-Riesz sum-of-squares positivity, exact bivariate Clenshaw factorization,
+    L^2-square B-completion, and 121-bit strictly diagonally dominant Cholesky remainders),
+    Regime II (81/25000 <= mu_f <= 11/50) via three trigonometric dual-weight certificates
+    certified with 36-bit Taylor enclosures and a second-order linear envelope, and Regime III
+    (mu_f >= 11/50) via Moser's variance inequality. Every arithmetic and analytical step is
+    verified inside Lean 4's kernel (pure decide, zero native_decide, zero sorry, zero option
+    overrides, and strictly the three standard Lean axioms).
+  authors:
+    - "Nakamoto Umaru"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Nakamoto Umaru"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11B30", "05D99", "42A05"]
+
+sources:
+  - title: "A Certified Lower Bound of 0.380580 for Erdős's Minimum Overlap Problem (Erdős Problem #36)"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original mathematical proof and Lean 4 formalization first presented in this repository,
+      establishing the record lower bound M(N)/N >= 38058/100000 = 0.380580 for every N >= 1
+      and liminf M(N)/N >= 0.380580 via a zero-tail rank-40 Chebyshev operator certificate,
+      three trigonometric dual-weight certificates, and Moser's variance inequality. A
+      literature and registry check on 2026-12-05 across arXiv, erdosproblems.com/36 and its
+      discussion thread, google-deepmind/formal-conjectures pull requests, and the Palomar
+      Registry found no prior formal or informal proof reaching 0.380580. For completeness,
+      the weaker existential threshold c > 0.379005 in Erdos36.erdos_36.variants.lower had
+      previously been surpassed prior to this work by non-Lean interval-arithmetic certificates
+      (0.37912 by Kim and Pilanci, arXiv:2606.31182; 0.38055470 by Price, June 2026, and
+      subsequent ~0.380559 certificates), all strictly below 0.380580 and none formalized in a
+      proof assistant.
+  - title: "Some remarks on number theory (in Hebrew)"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Riveon Lematematika 9 (1955), 45-48"
+    relationship: "background"
+    note: "Original formulation of the Minimum Overlap Problem (Erdős Problem #36) and lower bound 1/4."
+  - title: "On the minimal overlap problem of Erdős"
+    authors:
+      - "Leo Moser"
+    type: "article"
+    location: "Acta Arithmetica 5 (1959), 117-119"
+    relationship: "background"
+    note: "Variance method establishing the lower bound sqrt(4 - sqrt(15)), adapted for Regime III."
+  - title: "Advances in the minimum overlap problem"
+    authors:
+      - "Jan Kristian Haugland"
+    type: "article"
+    location: "J. Number Theory 58 (1996), 71-78"
+    relationship: "background"
+    note: "Proved existence of the limiting minimum overlap constant c = lim M(N)/N and improved upper bounds."
+  - title: "Erdős' minimum overlap problem"
+    authors:
+      - "Ethan Patrick White"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2201.05704"
+    relationship: "background"
+    note: "Prior published lower bound 0.379005, defining the threshold in FormalConjectures/ErdosProblems/36.lean."
+  - title: "AI-Assisted Discovery of Convex Relaxations via Dual Agents"
+    authors:
+      - "Sungyoon Kim"
+      - "Mert Pilanci"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2606.31182"
+    relationship: "background"
+    note: "Prior convex duality lower bound 0.37912 certified via interval arithmetic."
+  - title: "Erdős Problem 36 Lower Bound Certificate"
+    authors:
+      - "Liam Price"
+    type: "other"
+    location: "https://github.com/Leeham06972452/erdos-36-lower-bound"
+    relationship: "background"
+    note: >-
+      Prior 172-bin Arb ball-arithmetic lower bound 0.38055470 posted 2026-06-29 on
+      https://www.erdosproblems.com/forum/thread/36#post-7260, strictly improved here to
+      0.380580 for all N >= 1 and formally verified inside Lean 4's kernel.
+  - title: "FormalConjectures/ErdosProblems/36.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/36.lean"
+    relationship: "background"
+    note: "Source of the verbatim definitions Overlap, MaxOverlap, M, MinOverlapQuotient, and target Erdos36.erdos_36.variants.lower."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/36.lean"
+    relationship: "adapts"
+    note: >-
+      Reuses the verbatim Lean 4 definitions Erdos36.Overlap, Erdos36.MaxOverlap, Erdos36.M,
+      and Erdos36.MinOverlapQuotient, instantiates Erdos36.erdos_36.variants.lower.answer to
+      38058/100000, and proves Erdos36.erdos_36.variants.lower together with the finite-N bound
+      minOverlap_lower_bound and asymptotic bounds erdos_36_lower_liminf and
+      erdos_36_lower_exists.
+
+status:
+  scope: >-
+    Lean 4 mechanically verifies all four headline theorems — minOverlap_lower_bound
+    (38058/100000 <= M(N)/N for every integer N >= 1), Erdos36.erdos_36_lower_liminf
+    (38058/100000 <= liminf M(N)/N), Erdos36.erdos_36.variants.lower (resolving the upstream
+    lower-bound variant with c = 38058/100000 > 0.379005), and Erdos36.erdos_36_lower_exists
+    (witnessing strict improvement over 0.38055470) — across 15 modules (12,146 lines, 1,246
+    non-internal declarations) with zero sorry, zero admit, zero native_decide, zero option
+    overrides, and strictly the three standard Lean axioms [propext, Classical.choice,
+    Quot.sound]. The upper-bound variant erdos_36.variants.upper and the exact limit value
+    erdos_36 in FormalConjectures/ErdosProblems/36.lean remain open and are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "AI-assisted workflow"
+      tool_setup: "Developed with the assistance of Gemini 4 Neon for proof design, Chebyshev/trigonometric certificate optimization, and Lean 4 / Mathlib formalization."
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Completed by Nakamoto Umaru with the assistance of Gemini 4 Neon in mathematical proof
+    design, offline numerical optimization of the rank-40 Chebyshev and three trigonometric
+    dual certificates, and Lean 4 / Mathlib formalization. The offline optimizer is completely
+    untrusted: all certificate arithmetic, matrix inequalities, trigonometric enclosures, and
+    analytic reductions are verified purely inside Lean 4's kernel via decide with zero
+    native_decide and zero external interval-arithmetic libraries.
+
+fidelity:
+  divergences: >-
+    None known. Erdos36.Overlap, Erdos36.MaxOverlap, Erdos36.M, Erdos36.MinOverlapQuotient,
+    and Erdos36.erdos_36.variants.lower match FormalConjectures/ErdosProblems/36.lean with
+    identical kernel types, with Erdos36.erdos_36.variants.lower.answer instantiated to
+    38058/100000.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Nakamoto Umaru"
+  notes: >-
+    Author's AI-assisted self-assessment using Gemini 4 Neon (formalization and build checks)
+    and a separate Gemini 4 Carbon checking pass covering theorem statement alignment against
+    FormalConjectures/ErdosProblems/36.lean, axiom purity across all 1,246 non-internal
+    declarations / 2,299 kernel constants (strictly within [propext, Classical.choice,
+    Quot.sound]), clean compilation under lake --wfail build (zero errors, zero warnings, zero
+    sorry, zero native_decide, zero option overrides), and README mathematical accuracy.
+
+alignment:
+  namespace: "Erdos36"
+  statements:
+    - source: "Finite-N Minimum Overlap Lower Bound (all N >= 1; original record constant 0.380580)"
+      lean: "minOverlap_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 38058/100000 <= M(N)/N for every integer N >= 1."
+    - source: "Asymptotic Minimum Overlap Lower Bound (original record constant 0.380580)"
+      lean: "Erdos36.erdos_36_lower_liminf"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 38058/100000 <= liminf_{N -> infty} M(N)/N."
+    - source: "Erdős Problem #36 lower-bound variant (FormalConjectures/ErdosProblems/36.lean)"
+      lean: "Erdos36.erdos_36.variants.lower"
+      module: "Solution"
+      status: "proved"
+      note: "Exact verbatim statement of erdos_36.variants.lower with answer = 38058/100000 > 0.379005."
+    - source: "Strict improvement over prior 0.38055470 lower bound"
+      lean: "Erdos36.erdos_36_lower_exists"
+      module: "Solution"
+      status: "proved"
+      note: "Pure existential form witnessing c > 0.38055470 with c <= liminf M(N)/N."
+
+acknowledgements: "Lean 4 and Mathlib contributors."
